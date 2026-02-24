@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Remplissage SOMACA</title>
+    <script src="https://cdn.jsdelivr.net/npm/xlsx/dist/xlsx.full.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f6f9;
+        }
+
+        /* HERO SECTION */
+        .hero {
+            
+            background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1581091226033-d5c48150dbaa?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background-size: cover;
+            background-position: center;
+            height: 60vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+
+        .hero-content h1 {
+            font-size: 3em;
+            margin-bottom: 20px;
+            font-style: italic;
+        }
+
+        .hero-content p {
+            font-size: 1.2em;
+            margin-bottom: 30px;
+            letter-spacing: 2px;
+        }
+
+        .btn {
+            background-color: #007bff;
+            color: white;
+            padding: 15px 30px;
+            text-decoration: none;
+            border-radius: 5px;
+            font-weight: bold;
+            transition: background-color 0.3s;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+        }
+
+        /* SERVICES SECTION */
+        .services {
+            padding: 50px 20px;
+            background-color: white;
+        }
+
+        .services h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5em;
+            font-style: italic;
+        }
+
+        .cards {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            flex-wrap: wrap;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            width: 300px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+            text-align: center;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+        }
+
+        .card h3 {
+            color: #007bff;
+            margin-bottom: 15px;
+        }
+
+        /* FORMULAIRE SECTION */
+        .form-section {
+            padding: 50px 20px;
+            background-color: #f8f9fa;
+        }
+
+        .form-section h2 {
+            text-align: center;
+            margin-bottom: 40px;
+            font-size: 2.5em;
+            font-style: italic;
+        }
+
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            max-width: 500px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        select, input, button {
+            width: 100%;
+            padding: 12px;
+            margin-top: 15px;
+            border-radius: 8px;
+            border: 1px solid #ddd;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+
+        select:focus, input:focus {
+            outline: none;
+            border-color: #007bff;
+        }
+
+        button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            font-weight: bold;
+            cursor: pointer;
+            transition: background-color 0.3s;
+            margin-top: 25px;
+        }
+
+        button:hover {
+            background-color: #0056b3;
+        }
+
+        .success-message {
+            color: #28a745;
+            margin-top: 15px;
+            text-align: center;
+            display: none;
+            font-weight: bold;
+        }
+
+        /* FOOTER */
+        footer {
+            background-color: #333;
+            color: white;
+            text-align: center;
+            padding: 20px;
+            margin-top: 50px;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- HERO SECTION -->
+    <header class="hero">
+        <div class="hero-content">
+            <h1><em>Remplissage SOMACA</em></h1>
+            <p>WELCOME TO OUR APP</p>
+            <a href="#form-section" class="btn">COMMENCER</a>
+        </div>
+    </header>
+
+    <!-- SERVICES SECTION -->
+    <section id="services" class="services">
+        <h2><em>Nos services</em></h2>
+        <div class="cards">
+            <div class="card">
+                <h3>Équipe A</h3>
+                <p>MATIN </p>
+            </div>
+            <div class="card">
+                <h3>Équipe B</h3>
+                <p>MIDI</p>
+            </div>
+            <div class="card">
+                <h3>Équipe C</h3>
+                <p>NUIT</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FORMULAIRE SECTION -->
+    <section id="form-section" class="form-section">
+        <h2><em>Formulaire de saisie</em></h2>
+        <div class="container">
+            <select id="team">
+                <option value="">Choisir Equipe</option>
+                <option value="Equipe A">Equipe A</option>
+                <option value="Equipe B">Equipe B</option>
+                <option value="Equipe C">Equipe C</option>
+            </select>
+
+            <select id="uet">
+                <option value="">Choisir UET</option>
+                <option value="UET1">UET1</option>
+                <option value="UET2">UET2</option>
+                <option value="UET3">UET3</option>
+                <option value="UET4">UET4</option>
+                <option value="UET5">UET5</option>
+            </select>
+
+            <select id="default">
+                <option value="">Choisir Default</option>
+                <option value="Def1">Def1</option>
+                <option value="Def2">Def2</option>
+                <option value="Def3">Def3</option>
+            </select>
+
+       <div class="code-input-container">
+                <input type="text" id="code" placeholder="Entrer Code (7 chiffres)" maxlength="7" pattern="\d*">
+                <div id="codeValidationMessage" class="validation-message"></div>
+            
+            </div>
+
+            <button onclick="generateExcel()">Valider & Export Excel</button>
+            <div id="successMessage" class="success-message">Données enregistrées avec succès!</div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2026 Remplissage SOMACA. Tous droits réservés.</p>
+    </footer>
+
+    <script>
+        // Variable pour stocker toutes les données
+        let allData = [];
+
+        // Charger les données existantes
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedData = localStorage.getItem('somacaData');
+            if (savedData) {
+                allData = JSON.parse(savedData);
+            } else {
+                allData = [["Equipe", "UET", "Default", "Code", "Date"]];
+            }
+        });
+
+        function generateExcel() {
+            let team = document.getElementById("team").value;
+            let uet = document.getElementById("uet").value;
+            let def = document.getElementById("default").value;
+            let code = document.getElementById("code").value;
+
+            // Vérification
+            if (!team || !uet || !def || !code) {
+                alert("Veuillez remplir tous les champs");
+                return;
+            }
+
+            // Ajouter les nouvelles données
+            let newRow = [team, uet, def, code, new Date().toLocaleString()];
+            allData.push(newRow);
+
+            // Créer le fichier Excel
+            let wb = XLSX.utils.book_new();
+            let ws = XLSX.utils.aoa_to_sheet(allData);
+            
+            // Ajuster la largeur des colonnes
+            ws['!cols'] = [
+                { wch: 15 }, // Equipe
+                { wch: 12 }, // UET
+                { wch: 12 }, // Default
+                { wch: 15 }, // Code
+                { wch: 20 }  // Date
+            ];
+
+            XLSX.utils.book_append_sheet(wb, ws, "Archive");
+            XLSX.writeFile(wb, "Archive_SOMACA.xlsx");
+
+            // Sauvegarder dans localStorage
+            localStorage.setItem('somacaData', JSON.stringify(allData));
+
+            // Afficher message de succès
+            const successMessage = document.getElementById('successMessage');
+            successMessage.style.display = 'block';
+            setTimeout(() => {
+                successMessage.style.display = 'none';
+            }, 3000);
+
+            // Réinitialiser le champ code seulement
+            document.getElementById("code").value = "";
+        }
+
+        // Fonction pour réinitialiser toutes les données (optionnelle)
+        function resetAllData() {
+            if (confirm("Voulez-vous vraiment effacer toutes les données ?")) {
+                allData = [["Equipe", "UET", "Default", "Code", "Date"]];
+                localStorage.removeItem('somacaData');
+                alert("Toutes les données ont été effacées");
+            }
+        }
+    </script>
+</body>
+</html>
